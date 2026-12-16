@@ -52,6 +52,7 @@ import com.xayah.core.ui.theme.value
 import com.xayah.core.ui.token.AnimationTokens
 import com.xayah.core.ui.token.SizeTokens
 import com.xayah.core.ui.util.LocalNavController
+import com.xayah.core.util.DateUtil
 import com.xayah.core.util.navigateSingle
 
 @Composable
@@ -95,6 +96,7 @@ fun LazyListScope.listItems(
                         preserveId = item.preserveId,
                         flag = item.selectionFlag,
                         selected = item.selected,
+                        lastBackupTime = item.lastBackupTime,
                         onClick = {
                             navController.navigateSingle(MainRoutes.Details.getRoute(Target.Apps, uiState.opType, item.id))
                         },
@@ -138,6 +140,7 @@ fun AppItem(
     preserveId: Long,
     flag: Int,
     selected: Boolean,
+    lastBackupTime: Long,
     onChangeFlag: (Long, Int) -> Unit,
     onSelectedChanged: (Long, Boolean) -> Unit,
     onClick: () -> Unit,
@@ -155,6 +158,10 @@ fun AppItem(
             Column(modifier = Modifier.weight(1f)) {
                 TitleLargeText(text = label.ifEmpty { stringResource(id = R.string.unknown) }, maxLines = 1)
                 BodyMediumText(text = packageName, color = ThemedColorSchemeKeyTokens.Outline.value, maxLines = 1)
+                if (opType == OpType.BACKUP) {
+                    val time = if (lastBackupTime == 0L) stringResource(id = R.string.never) else DateUtil.formatTimestamp(lastBackupTime, DateUtil.PATTERN_YMD_HMS)
+                    BodyMediumText(text = "${stringResource(id = R.string.last_backup)}: $time", color = ThemedColorSchemeKeyTokens.Outline.value, maxLines = 2)
+                }
             }
 
             Row(modifier = Modifier.height(IntrinsicSize.Min)) {

@@ -8,4 +8,5 @@ data class App(
     val isSystemApp: Boolean,
     val selectionFlag: Int,
     val selected: Boolean,
+    val lastBackupTime: Long,
 )

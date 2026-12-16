@@ -276,7 +276,8 @@ fun PackageEntity.asExternalModel() = App(
     preserveId = preserveId,
     isSystemApp = isSystemApp,
     selectionFlag = selectionFlag,
-    selected = extraInfo.activated
+    selected = extraInfo.activated,
+    lastBackupTime = extraInfo.lastBackupTime
 )
 
 // Part update entity
