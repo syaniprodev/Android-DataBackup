@@ -48,4 +48,6 @@
     <item name="ic_launcher_background" type="color" />
 
 
+    <item name="never" type="string" />
+    <item name="last_backup" type="string" />
 </resources>
