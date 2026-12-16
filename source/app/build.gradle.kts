@@ -72,7 +72,7 @@ android {
                 "DataBackup-${versionName}-${productFlavors[0].name}-${productFlavors[1].name}-${buildType.name}.apk"
         }
     }
-
+    buildTypes.getByName("release") { applicationIdSuffix = ".fork" }
     dependenciesInfo {
         // Disables dependency metadata when building APKs.
         includeInApk = false
