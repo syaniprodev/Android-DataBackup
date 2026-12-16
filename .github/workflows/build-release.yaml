@@ -1,0 +1,28 @@
+name: Build release APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init src/main/jni/external/tar/tar
+        working-directory: source/native
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: echo "${{ secrets.STORE_BASE64 }}" | base64 -d > app/fork.jks
+      - run: chmod +x gradlew && ./gradlew assembleArm64-v8aFossRelease
+        env:
+          STORE_FILE: fork.jks
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: fork
+          KEY_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: APK-release
+          path: source/app/build/outputs/apk/**/*.apk
